@@ -11,7 +11,7 @@ export const APP = {
   version: '1.6.1',
   syncDetails: true,
   validatePayload,
-  coreVersion: '1.4.0',
+  coreVersion: '1.6.0',
 
   // UNIEK PER APP. Alle GitHub Pages-sites onder <gebruiker>.github.io
   // delen dezelfde origin en dus dezelfde localStorage. Zonder unieke

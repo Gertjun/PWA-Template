@@ -25,18 +25,7 @@ jobs:
       - name: Voer synchronisatietests uit
         run: node --experimental-default-type=module --test tests/*.test.js
 
-      - name: Toets demo op officiële Core-pin en ontwikkelkandidaat
-        env:
-          CORE_CANDIDATE_SHA: 9639c86e3e8edf694ed2763ddd1f2e20ebd05618
+      - name: Toets demo op officiële Core-pin
         run: |
-          set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/pwa-browser" --no-save --no-package-lock playwright-core@1.56.1
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs"
-          node tests/demo-browser.mjs
-          git init -q "$RUNNER_TEMP/core-source"
-          git -C "$RUNNER_TEMP/core-source" fetch --quiet --depth=1 https://github.com/Gertjun/PWA-Core.git "$CORE_CANDIDATE_SHA"
-          test "$(git -C "$RUNNER_TEMP/core-source" rev-parse FETCH_HEAD)" = "$CORE_CANDIDATE_SHA"
-          mkdir "$RUNNER_TEMP/core-candidate"
-          git -C "$RUNNER_TEMP/core-source" archive FETCH_HEAD core-manifest.json js/core css/base.css |
-            tar -x -C "$RUNNER_TEMP/core-candidate"
-          CORE_CANDIDATE_DIR="$RUNNER_TEMP/core-candidate" node tests/demo-browser.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/demo-browser.mjs

@@ -1,24 +1,9 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { resolve, extname } from 'node:path';
+import { extname } from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
-const candidateDir = process.env.CORE_CANDIDATE_DIR;
-const candidate = new Map();
-if (candidateDir) {
-  const manifest = JSON.parse(await readFile(resolve(candidateDir, 'core-manifest.json'), 'utf8'));
-  const released = JSON.parse(await readFile('core-manifest.json', 'utf8'));
-  assert.equal(manifest.releaseStatus, 'unreleased');
-  assert.deepEqual(manifest.allowlist, released.allowlist);
-  for (const path of manifest.allowlist) {
-    const bytes = await readFile(resolve(candidateDir, path));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), manifest.checksums[path]);
-    candidate.set(path, bytes);
-  }
-}
-
 const mime = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 const server = createServer(async (req, res) => {
@@ -29,7 +14,7 @@ const server = createServer(async (req, res) => {
     return;
   }
   try {
-    const bytes = candidate.get(path) ?? await readFile(path);
+    const bytes = await readFile(path);
     res.writeHead(200, { 'Content-Type': type }).end(bytes);
   } catch { res.writeHead(404).end(); }
 });
@@ -67,7 +52,6 @@ try {
   await page.getByRole('checkbox', { name: 'Synthetisch taakitem' }).check();
   await page.locator('[data-screen=summary]').click();
   await page.getByText('Open: 0 · Klaar: 1').waitFor();
-  if (candidateDir) {
     await page.getByRole('combobox', { name: 'Thema' }).selectOption('black');
     assert.equal(await page.locator('html').getAttribute('data-pwa-theme'), 'black');
     const trigger = page.getByRole('button', { name: 'Grafiek vergroten' });
@@ -80,9 +64,6 @@ try {
       try { await v.setData({ schema: 1, items: [{ invalid: true }] }); } catch { return v.getData().items.length === 1; }
       return false;
     }), true);
-  } else {
-    assert.equal(await page.getByRole('button', { name: 'Grafiek vergroten' }).count(), 0);
-  }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.reload();
@@ -90,7 +71,7 @@ try {
   await page.locator('#form-unlock [type=submit]').click();
   await page.getByRole('checkbox', { name: 'Synthetisch taakitem' }).waitFor();
   assert.equal(await page.getByRole('button', { name: 'Volledige weergave' }).getAttribute('aria-pressed'), 'true');
-  if (candidateDir) {
+  {
     assert.equal(await page.locator('html').getAttribute('data-pwa-theme'), 'black');
     await page.evaluate(async (password) => {
       const { createVault } = await import('/js/core/vault-factory.js');
@@ -108,7 +89,7 @@ try {
     assert.equal(await page.locator('#screen-app').isVisible(), false);
   }
   assert.deepEqual(errors, []);
-  console.log(`PASS: Template-demo (${candidateDir ? 'Core-kandidaat' : 'officiële Core-pin'})`);
+  console.log('PASS: Template-demo op officiële Core v1.6.0');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

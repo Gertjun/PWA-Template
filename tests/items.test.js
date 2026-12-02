@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { initialData, migrate, merge, validatePayload, getMutationTimestamp } from '../js/items.js';
+
+const item = { id: 'one', title: 'Synthetisch', done: false, createdAt: 1, updatedAt: 2 };
+test('nieuwe en oude demo-payloads krijgen hetzelfde schema', () => {
+  for (const old of [{}, { items: null }, { items: [] }]) {
+    assert.ok(validatePayload(old));
+    assert.deepEqual(migrate(old), initialData());
+  }
+  assert.ok(validatePayload({ schema: 2, items: [] }));
+  assert.equal(migrate({ schema: 2, items: [] }).schema, 2);
+});
+
+test('valideert records en tombstones zonder Core-metadata te wijzigen', () => {
+  const deleted = { id: 'two', deleted: true, updatedAt: 3 };
+  const shared = { schema: 1, items: [item, deleted], __pwaSync: {} };
+  assert.ok(validatePayload(shared));
+  assert.equal(getMutationTimestamp(shared), 3);
+  assert.equal(getMutationTimestamp({}), null);
+  assert.equal(validatePayload({ items: [item, item] }), false);
+  assert.equal(validatePayload({ items: [{ ...item, title: 7 }] }), false);
+  assert.equal(validatePayload({ schema: 0 }), false);
+  assert.equal(validatePayload({ items: 'incorrect' }), false);
+});
+
+test('merge behoudt een nieuwere verwijdermarkering', () => {
+  const tombstone = { id: 'one', deleted: true, updatedAt: 3 };
+  assert.deepEqual(merge({ schema: 1, items: [item] }, { schema: 1, items: [tombstone] }).items, [tombstone]);
+});

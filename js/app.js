@@ -1,42 +1,66 @@
 // =============================================================
 //  APP-SPECIFIEKE CODE — VERVANG DIT BESTAND PER APP
 // =============================================================
-// Dit is een eenvoudige demo (lijstje met items) die laat zien hoe de
-// koppeling met de schil werkt. De schil (js/core/) regelt opslag,
-// versleuteling, sync, vergrendelen en instellingen. Jij levert:
-//
-//   schemaVersion        → versie van je datamodel (ophogen bij elke modelwijziging)
-//   initialData()        → begintoestand van een nieuwe kluis
-//   migrate(data)        → oude gegevens omzetten naar het huidige schema
-//   merge(local, remote) → twee versies samenvoegen (bij gelijktijdige wijzigingen)
-//   screens              → de schermen in de navigatie: [{ id, label, icon }]
-//                          (Instellingen komt er vanzelf als laatste bij)
-//   render(root, ctx)    → het scherm ctx.screen opbouwen in `root`
-//   renderSettings(page, el, ctx) → (optioneel) eigen instellingenpagina's: een
-//                          <section id="settings-<page>" class="settings-section" data-app-page>
-//                          in index.html met een regel in #settings-menu
-//
-// ctx.data              huidige gegevens (alleen lezen!)
-// ctx.update(fn)        wijzigen: await ctx.update(d => { d.items.push(...) })
-// ctx.toast(msg, kind)  melding tonen ('info' | 'ok' | 'error')
-// ctx.confirm(msg)      ja/nee-vraag
-// ctx.screen            id van het scherm dat nu getoond wordt
-// ctx.go(id)            naar een ander scherm
-// ctx.setBadge(id, n)   getal op een knop in de navigatie
-// ctx.openSettings(p)   Instellingen openen ('sync', 'security', 'backup', …)
+// De domeinregels staan in items.js. Dit bestand bouwt het scherm op via de Core-context.
 
 import { h } from './core/dom.js';
-import { filterControl, emptyState, card } from './core/ui.js';
-import { newRecord, alive, updateById, removeById, mergeCollections, purgeTombstones } from './core/records.js';
+import * as ui from './core/ui.js';
+import { newRecord, alive, updateById, removeById } from './core/records.js';
+import { APP } from './config.js';
+import { SCHEMA, initialData, migrate, merge, getMutationTimestamp } from './items.js';
 
-const SCHEMA = 1;
-
-// Verwijderde records ("tombstones") na zoveel dagen opruimen. Een apparaat dat
-// langer offline is geweest, kan een verwijderd record anders terugzetten.
-const TOMBSTONE_DAYS = 180;
-
-// Welke items de lijst toont (per sessie; geen gegevens).
+const { filterControl, emptyState, card, chartCard } = ui;
+const viewKey = `${APP.storagePrefix}:demo-detail`;
 let filter = 'all';
+let expanded = false;
+try { expanded = localStorage.getItem(viewKey) === '1'; } catch { /* opslag niet beschikbaar */ }
+
+const themes = [
+  ['', 'Systeem'], ['light', 'Licht'], ['dark', 'Donker'], ['black', 'Zwart'],
+  ['navy', 'Nachtblauw'], ['soft', 'Zacht'], ['contrast', 'Hoog contrast'],
+];
+const themeKey = `${APP.storagePrefix}:demo-theme`;
+let theme = '';
+if (chartCard) {
+  try {
+    const saved = localStorage.getItem(themeKey);
+    if (themes.some(([id]) => id === saved)) theme = saved;
+  } catch { /* systeemvoorkeur blijft actief */ }
+  applyTheme(theme);
+}
+
+function applyTheme(value) {
+  if (value) document.documentElement.dataset.pwaTheme = value;
+  else delete document.documentElement.dataset.pwaTheme;
+}
+
+function themeControl() {
+  const select = h('select', { onChange: (event) => {
+    theme = event.target.value;
+    applyTheme(theme);
+    try { localStorage.setItem(themeKey, theme); } catch { /* sessiekeuze blijft geldig */ }
+  } }, themes.map(([value, name]) => h('option', { value }, name)));
+  select.value = theme;
+  return h('label', { class: 'field' }, h('span', {}, 'Thema'), select);
+}
+
+function drawSummary(host, total, open) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(namespace, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 48');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${open} open, ${total - open} klaar`);
+  for (const [count, y, trend] of [[open, 13, 'open'], [total - open, 32, 'positive']]) {
+    const bar = document.createElementNS(namespace, 'rect');
+    bar.setAttribute('x', '5');
+    bar.setAttribute('y', y);
+    bar.setAttribute('height', '10');
+    bar.setAttribute('width', total ? (90 * count) / total : 0);
+    bar.setAttribute('class', `demo-bar demo-bar-${trend}`);
+    svg.append(bar);
+  }
+  host.append(svg, h('p', {}, `Open: ${open} · Klaar: ${total - open}`));
+}
 
 export const app = {
   // Schermen in de navigatie. icon: een naam uit core/nav.js (ICONS) of een lijst SVG-paden.
@@ -49,29 +73,10 @@ export const app = {
   // hebben dan dit (dan draait er ergens al een nieuwere app-versie).
   schemaVersion: SCHEMA,
 
-  initialData() {
-    return { schema: SCHEMA, items: [] };
-  },
-
-  migrate(data) {
-    // Voorbeeld voor later:
-    // if (data.schema < 2) { data.items.forEach(i => { i.categorie ??= 'overig'; }); data.schema = 2; }
-    data.items ??= [];
-    data.schema ??= SCHEMA;
-
-    // Opruimen (draait bij elke ontgrendeling).
-    data.items = purgeTombstones(data.items, TOMBSTONE_DAYS);
-    return data;
-  },
-
-  merge(local, remote) {
-    return {
-      ...remote,
-      ...local,
-      schema: Math.max(local.schema || 0, remote.schema || 0),
-      items: mergeCollections(local.items, remote.items),
-    };
-  },
+  initialData,
+  migrate,
+  merge,
+  getMutationTimestamp,
 
   render(root, ctx) {
     const all = alive(ctx.data.items);
@@ -79,9 +84,11 @@ export const app = {
     ctx.setBadge('items', open);
 
     if (ctx.screen === 'summary') {
-      root.replaceChildren(card('Stand',
-        h('p', {}, `${all.length} ${all.length === 1 ? 'item' : 'items'}, waarvan ${open} nog open.`),
-        h('div', { class: 'button-row' }, h('button', { class: 'btn', type: 'button', onClick: () => ctx.go('items') }, 'Naar de lijst'))));
+      const summary = chartCard
+        ? chartCard({ title: 'Stand', render: (host) => drawSummary(host, all.length, open) }).element
+        : card('Stand', h('p', {}, `Open: ${open} · Klaar: ${all.length - open}`));
+      root.replaceChildren(summary, ...(chartCard ? [themeControl()] : []), h('div', { class: 'button-row' },
+        h('button', { class: 'btn', type: 'button', onClick: () => ctx.go('items') }, 'Naar de lijst')));
       return;
     }
 
@@ -90,7 +97,7 @@ export const app = {
       .sort((a, b) => Number(a.done) - Number(b.done) || b.createdAt - a.createdAt);
 
     const input = h('input', {
-      name: 'title', type: 'text', placeholder: 'Nieuw item…', autocomplete: 'off', required: true, 'aria-label': 'Nieuw item',
+      name: 'title', type: 'text', placeholder: 'Nieuw item…', autocomplete: 'off', required: true,
     });
 
     const form = h('form', {
@@ -99,16 +106,23 @@ export const app = {
         e.preventDefault();
         const title = input.value.trim();
         if (!title) return;
-        await ctx.update((d) => { d.items.push(newRecord({ title, done: false })); });
+        try {
+          await ctx.update((d) => { d.items.push(newRecord({ title, done: false })); });
+        } catch { return; } // Core toont de opslagfout en houdt het veld intact.
         root.querySelector('input[name=title]')?.focus();
       },
-    }, input, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Toevoegen'));
+    }, h('label', { class: 'field' }, h('span', {}, 'Nieuw item'), input), h('button', { class: 'btn btn-primary', type: 'submit' }, 'Toevoegen'));
 
     const filters = filterControl({
-      label: 'Toon',
+      label: 'Statusfilter',
       options: [{ value: 'all', label: 'Alles' }, { value: 'open', label: 'Open' }, { value: 'done', label: 'Klaar' }],
       value: filter,
-      onChange: (v) => { filter = v; app.render(root, ctx); },
+      onChange: (v) => {
+        filter = v;
+        app.render(root, ctx);
+        const controls = [...root.querySelectorAll('.filter button, .filter select')];
+        controls.find((el) => el.offsetWidth && (el.tagName === 'SELECT' || el.getAttribute('aria-pressed') === 'true'))?.focus();
+      },
     });
 
     const list = items.length
@@ -117,19 +131,41 @@ export const app = {
           h('input', {
             type: 'checkbox',
             checked: item.done,
-            onChange: (e) => ctx.update((d) => { updateById(d.items, item.id, { done: e.target.checked }); }),
+            onChange: (e) => ctx.update((d) => { updateById(d.items, item.id, { done: e.target.checked }); })
+              .catch(() => app.render(root, ctx)),
           }),
           h('span', {}, item.title)),
+        expanded && h('details', {}, h('summary', {}, 'Details'),
+          h('p', {}, item.done ? 'Status: klaar' : 'Status: open')),
         h('button', {
-          class: 'icon-btn icon-btn-small',
+          class: 'icon-btn',
           type: 'button',
           'aria-label': `Verwijder ${item.title}`,
           onClick: () => {
-            if (ctx.confirm(`"${item.title}" verwijderen?`)) ctx.update((d) => { removeById(d.items, item.id); });
+            if (ctx.confirm(`"${item.title}" verwijderen?`)) {
+              ctx.update((d) => { removeById(d.items, item.id); })
+                .then(() => root.querySelector('input[name=title]')?.focus()).catch(() => {});
+            }
           },
         }, '✕'))))
-      : emptyState('Nog niets hier', 'Voeg je eerste item toe. Alles wordt versleuteld opgeslagen.');
+      : all.length
+        ? emptyState('Geen items met dit filter', null, h('button', { type: 'button', class: 'btn', onClick: () => {
+          filter = 'all';
+          app.render(root, ctx);
+          root.querySelector('input[name=title]')?.focus();
+        } }, 'Toon alle items'))
+        : emptyState('Nog geen items', 'Voeg een item toe om te beginnen.');
 
-    root.replaceChildren(form, filters, list);
+    const display = h('button', {
+      id: 'demo-detail-toggle', type: 'button', class: 'btn btn-ghost',
+      'aria-pressed': String(expanded),
+      onClick: () => {
+        expanded = !expanded;
+        try { localStorage.setItem(viewKey, expanded ? '1' : '0'); } catch { /* sessiekeuze blijft geldig */ }
+        app.render(root, ctx);
+        root.querySelector('#demo-detail-toggle')?.focus();
+      },
+    }, 'Volledige weergave');
+    root.replaceChildren(form, h('div', { class: 'button-row' }, filters, display), list);
   },
 };

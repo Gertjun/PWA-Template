@@ -1,5 +1,7 @@
 # PWA-Template
 
+De [fase-3-ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) beschrijft de demo, de bronstructuur en de twee testprofielen.
+
 Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub Pages. De template levert de app-schil, een demo-app en de lokale gedeelde kernbestanden.
 
 ## Stand

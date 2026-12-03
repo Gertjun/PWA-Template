@@ -6,13 +6,13 @@ Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub
 
 ## Stand
 
-Kandidaat 1.6.0 (25 november 2026), met PWA-Core 1.4.0. CI en fysieke acceptatie nog vereist; main blijft ongewijzigd tot akkoord.
+Stand 3 december 2026: gepubliceerde basis 1.6.0/Core 1.4.0, ontwikkelkandidaat 1.6.1/Core 1.6.0 in [PR #6](https://github.com/Gertjun/PWA-Template/pull/6). [CI](https://github.com/Gertjun/PWA-Template/actions/runs/46951204479) op 0dd78d9784ff2bf9de9ba972c8e75b12f9389196: 11/11 Node, demo-browser, pin/precache groen. Vergelijkende prestatieproef toegevoegd; fysieke platformacceptatie en merge blijven open.
 
 ## Architectuur in het kort
 
 De gedeelde kern wordt centraal onderhouden in [PWA-Core](https://github.com/Gertjun/PWA-Core). De browser laadt de kern niet rechtstreeks uit PWA-Core: de JavaScript-modules en basis-CSS staan lokaal in de app-repository en worden vanaf de eigen GitHub Pages-origin geladen.
 
-De template gebruikt de officiële PWA-Core v1.4.0-release. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
+Deze ontwikkelkandidaat gebruikt de officiële PWA-Core v1.6.0-release. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
 
 **Belangrijk:** pas generieke kernbestanden niet zelfstandig in deze repository aan als app-specifieke oplossing. Een generieke wijziging hoort thuis in PWA-Core en wordt daarna gecontroleerd via aparte PR's naar ontvangende apps verspreid.
 

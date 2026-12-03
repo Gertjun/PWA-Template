@@ -32,7 +32,9 @@ jobs:
 
       - name: Toets demo op officiële Core-pin
         run: |
-          npm install --prefix "$RUNNER_TEMP/pwa-browser" --no-save --no-package-lock playwright-core@1.56.1
+          mkdir -p "$RUNNER_TEMP/pwa-browser"
+          cp tests/browser-deps/package*.json "$RUNNER_TEMP/pwa-browser/"
+          npm ci --prefix "$RUNNER_TEMP/pwa-browser" --ignore-scripts --no-audit --no-fund
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/demo-browser.mjs
 
       - name: Vaste prestatiereferentie ophalen

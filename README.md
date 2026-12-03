@@ -6,7 +6,7 @@ Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub
 
 ## Stand
 
-Stand 3 december 2026: gepubliceerde basis 1.6.0/Core 1.4.0, ontwikkelkandidaat 1.6.1/Core 1.6.0 in [PR #6](https://github.com/Gertjun/PWA-Template/pull/6). [CI](https://github.com/Gertjun/PWA-Template/actions/runs/46951204479) op 0dd78d9784ff2bf9de9ba972c8e75b12f9389196: 11/11 Node, demo-browser, pin/precache groen. Vergelijkende prestatieproef toegevoegd; fysieke platformacceptatie en merge blijven open.
+Stand 3 december 2026: gepubliceerde basis 1.6.0/Core 1.4.0, ontwikkelkandidaat 1.6.1/Core 1.6.0 in [PR #6](https://github.com/Gertjun/PWA-Template/pull/6). [CI #37](https://github.com/Gertjun/PWA-Template/actions/runs/47117111660) op a274fee5985642b944708761f21dc1fa78557220: 11/11 Node, demo-browser, 40/40 vergelijkende samples, pin/precache groen. Nieuwe aanscherping van de demo-payloadgrens met versleutelde herstel- en syncproeven nog te valideren. Fysieke praktijkcontrole na publicatie; geen merge of publicatie.
 
 ## Architectuur in het kort
 

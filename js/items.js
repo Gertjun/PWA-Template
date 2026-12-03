@@ -19,7 +19,13 @@ export function merge(local, remote) {
 export function validatePayload(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
   if (data.schema != null && (!Number.isSafeInteger(data.schema) || data.schema < 1)) return false;
-  if (data.items == null) return true;
+  // Alleen aantoonbaar ondersteunde lege demo-legacyvormen. Een vreemd
+  // domein zonder items mag niet door migrate als lege demo worden geopend.
+  // Laat onbekende velden bij een bestaande geldige items-collectie intact.
+  if (data.items == null) {
+    return Object.keys(data).every(key => ['schema', 'items', '__pwaSync'].includes(key))
+      && (data.__pwaSync == null || (typeof data.__pwaSync === 'object' && !Array.isArray(data.__pwaSync)));
+  }
   if (!Array.isArray(data.items)) return false;
   const ids = new Set();
   for (const item of data.items) {

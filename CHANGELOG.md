@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 — ontwikkelkandidaat (niet gepubliceerd)
+- Officiële Core 1.6.0, domeinmodule voor de demo, thema's, grafiekvergroting en synchronisatiedetails.
+- Demo-validator weigert vreemde domeingegevens zonder items; ondersteunde lege legacyvormen en onbekende velden bij geldige items behouden. Versleutelde regressies voor herstel en synchronisatie toegevoegd; nieuwe CI vereist.
+
 ## 1.6.0 — 25 november 2026
 - PWA-Core v1.4.0 integraal gepind; CI controleert manifest, checksums en precache.
 - Nieuwe QR- en tekstkoppeling zonder pincode of wachtwoord; sessievergrendeling en opslagfoutafhandeling uit Core.

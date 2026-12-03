@@ -22,6 +22,17 @@
   padding: 8px;
 }
 .add-form input { border-color: transparent; background: transparent; }
-.add-form input:focus-visible { box-shadow: none; border-color: transparent; }
+.add-form input:focus-visible { outline: 2px solid var(--accent-text, var(--accent)); outline-offset: 2px; }
 
 .list-item.is-done .check span { color: var(--muted); text-decoration: line-through; }
+
+/* Demo. De grafiek gebruikt de semantische kleuren uit het Core-contract. */
+.demo-bar-open { fill: var(--pwa-chart-primary, var(--accent)); }
+.demo-bar-positive { fill: var(--pwa-chart-positive, var(--ok)); }
+.add-form .field { flex: 1 1 12rem; }
+.list-item { flex-wrap: wrap; overflow-wrap: anywhere; }
+.list-item .check { min-width: 0; }
+@media (max-width: 480px) {
+  .add-form { flex-wrap: wrap; }
+  .add-form > .btn { width: 100%; }
+}

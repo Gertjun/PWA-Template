@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -12,8 +15,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
       - name: Controleer JavaScript-syntaxis
@@ -24,3 +29,36 @@ jobs:
           node tools/precache.mjs --manifest core-manifest.json --service-worker sw.js
       - name: Voer synchronisatietests uit
         run: node --experimental-default-type=module --test tests/*.test.js
+
+      - name: Toets demo op officiële Core-pin
+        run: |
+          mkdir -p "$RUNNER_TEMP/pwa-browser"
+          cp tests/browser-deps/package*.json "$RUNNER_TEMP/pwa-browser/"
+          npm ci --prefix "$RUNNER_TEMP/pwa-browser" --ignore-scripts --no-audit --no-fund
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/demo-browser.mjs
+
+      - name: Vaste prestatiereferentie ophalen
+        if: github.head_ref == 'feature/pwa-improvement-phase-3'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 4ff0a30b7b7e5d8cb52440a5a7d38113a850dfb6
+          path: .perf-baseline
+          persist-credentials: false
+      - name: Toets echte update en offlineherstart vanaf vorige release
+        if: github.head_ref == 'feature/pwa-improvement-phase-3'
+        run: |
+          node --check tests/demo-update.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/demo-update.mjs .perf-baseline
+      - name: Vergelijk versleutelde demo-opstart en bediening
+        if: github.head_ref == 'feature/pwa-improvement-phase-3'
+        run: |
+          node --check tests/demo-performance.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/demo-performance.mjs .perf-baseline
+      - name: Prestatiebewijs bewaren
+        if: always() && github.head_ref == 'feature/pwa-improvement-phase-3'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo-performance
+          path: demo-performance.json
+          if-no-files-found: ignore
+          retention-days: 14

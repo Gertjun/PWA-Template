@@ -1,16 +1,18 @@
 # PWA-Template
 
+De [fase-3-ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) beschrijft de demo, de bronstructuur en de tests op de officiële Core-pin.
+
 Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub Pages. De template levert de app-schil, een demo-app en de lokale gedeelde kernbestanden.
 
 ## Stand
 
-Kandidaat 1.6.0 (25 november 2026), met PWA-Core 1.4.0. CI en fysieke acceptatie nog vereist; main blijft ongewijzigd tot akkoord.
+Bijgewerkt: 3 december 2026 · gepubliceerd 1.6.0/Core 1.4.0; ontwikkelkandidaat 1.6.1/Core 1.6.0 in [PR #6](https://github.com/Gertjun/PWA-Template/pull/6). Technisch gevalideerde broncommit `0c973147a4b2a317d1387aed237563d27e9548a9`: [CI #41](https://github.com/Gertjun/PWA-Template/actions/runs/47200483395) groen (17/17 Node, demo-browser, echte upgrade/offline heropening, pin/precache en vergelijkende prestatiemeting). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Ondersteunde lege legacyvormen behouden, vreemde payload zonder items geweigerd; geen absolute app-identiteitsgarantie. D1 blijft van kracht. Fysieke praktijkcontrole na publicatie; geen merge, formele kandidaatacceptatie of publicatie. 
 
 ## Architectuur in het kort
 
 De gedeelde kern wordt centraal onderhouden in [PWA-Core](https://github.com/Gertjun/PWA-Core). De browser laadt de kern niet rechtstreeks uit PWA-Core: de JavaScript-modules en basis-CSS staan lokaal in de app-repository en worden vanaf de eigen GitHub Pages-origin geladen.
 
-De template gebruikt de officiële PWA-Core v1.4.0-release. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
+Deze ontwikkelkandidaat gebruikt de officiële PWA-Core v1.6.0-release. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
 
 **Belangrijk:** pas generieke kernbestanden niet zelfstandig in deze repository aan als app-specifieke oplossing. Een generieke wijziging hoort thuis in PWA-Core en wordt daarna gecontroleerd via aparte PR's naar ontvangende apps verspreid.
 

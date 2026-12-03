@@ -46,3 +46,5 @@ Werk in deze volgorde. Na stap 3 stop je en wacht je op mijn akkoord.
    - leg uit hoe ik de app installeer, sync instel en Face ID aanzet;
    - geef drie logische uitbreidingen voor later.
 ```
+
+Gebruik de [ontwikkelstandaard](ONTWIKKELSTANDAARD.md) als referentie voor domeinmodule, demo-UI, versiepin en browserregressie.

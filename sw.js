@@ -3,7 +3,7 @@
 // BIJ ELKE RELEASE: VERSION ophogen (gelijk aan js/config.js).
 // NIEUW BESTAND?    Toevoegen aan PRECACHE.
 
-const VERSION = '1.6.0';
+const VERSION = '1.6.1';
 
 // De cache-naam bevat het pad van de app, zodat meerdere apps onder
 // <gebruiker>.github.io elkaars cache niet opruimen.
@@ -21,6 +21,7 @@ const PRECACHE = [
   './js/main.js',
   './js/config.js',
   './js/app.js',
+  './js/items.js',
   './js/core/shell.js',
   './js/core/vault.js',
   './js/core/crypto.js',
@@ -74,7 +75,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   // Alleen eigen bestanden uit de cache; GitHub-API en andere domeinen altijd via het netwerk.
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {

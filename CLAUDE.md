@@ -33,7 +33,7 @@ Deze afspraken gelden voor Cryptotracker, Vaste Lasten, Energieverbruik, Games B
 
 ## PWA-Core en PWA-Template
 
-- `Gertjun/PWA-Core` is de centrale bron voor generieke kerncode. De template is gepind op de officiële release `v1.4.0`; controleer bij iedere wijziging de actuele pin.
+- `Gertjun/PWA-Core` is de centrale bron voor generieke kerncode. Controleer bij iedere wijziging de actuele officiële pin in pwa-core.lock.json; fase-3-kandidaat gebruikt Core v1.6.0.
 - `Gertjun/PWA-Template` blijft de officiële startbasis voor nieuwe apps. Het is niet langer de centrale ontwikkelplaats voor generieke core-wijzigingen.
 - Core-bestanden worden in ontvangende apps lokaal opgenomen en vanaf de eigen origin geladen; geen runtime-download van PWA-Core of CDN.
 - Een formele releasepin bestaat uit `core-manifest.json` en `pwa-core.lock.json`, inclusief versie, tag, volledige commit-SHA en manifestchecksum. Als pinbestanden ontbreken, meld dat als integratiegat.

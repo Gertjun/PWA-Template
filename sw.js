@@ -75,7 +75,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   // Alleen eigen bestanden uit de cache; GitHub-API en andere domeinen altijd via het netwerk.
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {

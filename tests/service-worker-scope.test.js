@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
+
+const source=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+
+function fixture(){
+  const handlers={}, calls=[], scope='https://synthetic.github.io/template/';
+  const own='shell:/template/:1.6.1', older='shell:/template/:1.6.0';
+  const sibling='shell:/other/:1.6.0';
+  const response={ok:true,clone(){return this}};
+  const cached={synthetic:'cached shell'};
+  const caches={
+    async keys(){return [own,older,sibling,'unrelated']},
+    async delete(key){calls.push(['delete',key]);return true},
+    async match(request,opts){calls.push(['match',typeof request==='string'?request:request.url,opts.cacheName]);return request==='./index.html'?cached:undefined},
+    async open(key){calls.push(['open',key]);return {async put(req){calls.push(['put',req.url])}}}
+  };
+  const self={registration:{scope},location:{origin:new URL(scope).origin},addEventListener:(name,fn)=>{handlers[name]=fn},clients:{async claim(){calls.push(['claim'])}}};
+  runInNewContext(source,{URL,self,caches,fetch:async req=>{calls.push(['fetch',req.url]);return response}});
+  function request(url,mode='navigate',method='GET'){
+    let result;
+    handlers.fetch({request:{url,mode,method},respondWith(value){result=value}});
+    return result;
+  }
+  return {handlers,calls,request,scope,own,older,sibling,cached,response};
+}
+
+test('WP9.2: Template laat aanvragen buiten app-scope volledig aan netwerk/browser',async()=>{
+  const f=fixture();
+  for(const [url,mode,method] of [
+    ['https://synthetic.github.io/other/index.html','navigate','GET'],
+    ['https://synthetic.github.io/template-other/js/app.js','cors','GET'],
+    ['https://synthetic.github.io/other/js/app.js','cors','GET'],
+    ['https://api.github.com/repos/example','cors','GET'],
+    [f.scope+'index.html','navigate','POST']
+  ])assert.equal(f.request(url,mode,method),undefined);
+  assert.deepEqual(f.calls,[]);
+});
+
+test('WP9.2: Template behoudt eigen offline shell en cache; activatie verwijdert geen zustercaches',async()=>{
+  const f=fixture();
+  assert.equal(await f.request(f.scope+'index.html'),f.cached);
+  assert.deepEqual(f.calls,[['match','./index.html',f.own]]);
+  f.calls.length=0;
+  assert.equal(await f.request(f.scope+'js/items.js','cors'),f.response);
+  assert.deepEqual(f.calls,[['match',f.scope+'js/items.js',f.own],['fetch',f.scope+'js/items.js'],['open',f.own],['put',f.scope+'js/items.js']]);
+  f.calls.length=0;
+  let activation;
+  f.handlers.activate({waitUntil(value){activation=value}});
+  await activation;
+  assert.deepEqual(f.calls,[['delete',f.older],['claim']]);
+});

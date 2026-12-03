@@ -2,7 +2,8 @@
 
 ## 1.6.1 — ontwikkelkandidaat (niet gepubliceerd)
 - Officiële Core 1.6.0, domeinmodule voor de demo, thema's, grafiekvergroting en synchronisatiedetails.
-- Demo-validator weigert vreemde domeingegevens zonder items; ondersteunde lege legacyvormen en onbekende velden bij geldige items behouden. Versleutelde regressies voor herstel en synchronisatie toegevoegd (CI #38 groen). Service worker weigert ook aanvragen buiten eigen app-pad vóór cachelookup; nieuwe CI vereist.
+- Demo-validator weigert vreemde domeingegevens zonder items; ondersteunde lege legacyvormen en onbekende velden bij geldige items behouden. Versleutelde regressies voor herstel en synchronisatie toegevoegd (CI #38 groen). Service worker weigert ook aanvragen buiten eigen app-pad vóór cachelookup.
+- CI-browserdependency met geauditeerde lockfile en minimale rechten; Technisch gevalideerde broncommit `0c973147a4b2a317d1387aed237563d27e9548a9`: [CI #41](https://github.com/Gertjun/PWA-Template/actions/runs/47200483395) groen (17/17 Node, demo-browser, echte upgrade/offline heropening, pin/precache en vergelijkende prestatiemeting). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Geen fysieke acceptatie of publicatie.
 
 ## 1.6.0 — 25 november 2026
 - PWA-Core v1.4.0 integraal gepind; CI controleert manifest, checksums en precache.

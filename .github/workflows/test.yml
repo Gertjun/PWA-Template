@@ -42,6 +42,11 @@ jobs:
           ref: 4ff0a30b7b7e5d8cb52440a5a7d38113a850dfb6
           path: .perf-baseline
           persist-credentials: false
+      - name: Toets echte update en offlineherstart vanaf vorige release
+        if: github.head_ref == 'feature/pwa-improvement-phase-3'
+        run: |
+          node --check tests/demo-update.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/demo-update.mjs .perf-baseline
       - name: Vergelijk versleutelde demo-opstart en bediening
         if: github.head_ref == 'feature/pwa-improvement-phase-3'
         run: |

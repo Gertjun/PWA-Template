@@ -1,11 +1,3 @@
-# Wishlist
+# WISHLIST — compatibele ingang
 
-Ideeën voor volgende versies van deze app. Deze lijst wordt bij elke versie bijgewerkt: wat gebouwd is, verhuist naar Gerealiseerd en staat in de changelog. Elk punt houdt zijn nummer, ook als andere punten klaar zijn.
-
-Laatst bijgewerkt: 12 november 2026
-
-## Gepland
-
-- Expliciete sleuteloverdracht voor back-ups die met een andere kluissleutel zijn versleuteld.
-
-## Gerealiseerd
+De enige actuele openpuntenlijst staat in [ROADMAP.md](ROADMAP.md). De oorspronkelijke wens is letterlijk overgenomen als T-W01 en blijft open. [Historische oorspronkelijke wishlist](https://github.com/Gertjun/PWA-Template/blob/c6d93cad24d894a5bc231c58e0b11c262bac7922/WISHLIST.md). Dit bestand blijft als verwijzing beschikbaar conform Template D5; geen dubbele lijst.

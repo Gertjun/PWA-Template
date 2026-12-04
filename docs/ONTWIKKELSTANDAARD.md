@@ -1,4 +1,17 @@
-# PWA Improvement Program · Fase 3
+# Template — ontwikkelstandaard en historisch demo-bewijs
+
+WP4-kandidaat. [AGENTS](../AGENTS.md) is de ontwikkelingang; [centrale normen](https://github.com/Gertjun/PWA-Core/blob/4a420711543878e7d41659a43d876c12d4c52b9a/docs/governance/INDEX.md) en [werkafspraken](https://github.com/Gertjun/PWA-Core/blob/4a420711543878e7d41659a43d876c12d4c52b9a/docs/governance/WORKFLOW.md) zijn de geaccepteerde WP3-referentie voor de geautoriseerde voorbereiding/review. [Technische contracten](PWA-CORE-CONTRACTS.md) volgen de concrete pin. Deze lokale standaard beschrijft de Template-implementatie, geen tweede centrale normbron. 
+
+## Actuele toepassing
+- Behoud de scheiding config/shell/domein/UI: js/items.js bevat schema, migratie, merge, validator en mutatiedatum, js/app.js gebruikt veilige DOM-helpers en ctx.update; theme/weergave per apparaat. App-eigen schema en onbekende velden, tombstones en identiteit behouden; demo-validator niet als universele app-identiteitsgarantie. Bij nieuwe app eigen validator, schema en unieke identiteit vooraf ontwerpen; geen demo-sync met echte data. Volg [SETUP](SETUP.md).
+- Nieuwe app gebruikt daadwerkelijk Core-shell/navigatie en koppelflow volgens N06/N17/D23–D25. Behoud mobiele, rustige/volledige weergave, filters/focus, kaarten/grafiek, thema en toegankelijkheidscriteria waar toepasselijk. Geen verandering aan bestaande runtime of bewijs door WP4.
+- Bestaande checks: `node tools/pin.mjs verify`, `node tools/precache.mjs --manifest core-manifest.json --service-worker sw.js`, `node --experimental-default-type=module --test tests/*.test.js`; syntaxis voor js/*.js en js/core/*.js. Browser via bestaande test.yml (Playwright-module op runner), tests/demo-browser.mjs; bestaande upgrade-/offlineproef tests/demo-update.mjs en vergelijkende tests/demo-performance.mjs met exacte baseline en geaccepteerde meetvoorwaarden behouden. Branchgebonden stappen in test.yml betekenen niet dat criteria vervallen; aparte passende uitvoering bij relevante toekomstige runtime-/releaseopdracht, geen workflowwijziging zonder toestemming. Volledige toepasselijke Core §7 A–E, lokale tests en platformacceptatie behouden. Geen nieuwe CI alleen voor deze doc-only kandidaat; historische runs alleen bewijs op hun werkelijke head.
+- D1 prestatiebeperking en T5 fysieke uitstelafspraak uit Improvement blijven specifiek; meer dan 10% reproduceerbare mediane vertraging of extra requests bij ongewijzigde data vereist verklaring en besluit. App-pin, app/cacheversie en precache ongewijzigd in WP4. 
+- Afsluiten: exacte diff/head/tree, daadwerkelijke CI-/teststatus en open fysieke poorten; README Stand en ROADMAP bijhouden, CHANGELOG bij functionele wijziging, besluiten append-only. Geen merge/publicatie zonder apart akkoord. 
+
+## Historische bron — PWA Improvement Program · Fase 3
+
+Onderstaande inhoud is de ongewijzigde fase-3-registratie (historische status en voorgestelde poorten op toenmalige kandidaten); niet als actuele voortgang of nieuwe PASS lezen.
 
 PWA-Template demonstreert het contract met een lijst van synthetische taken. `js/items.js` bewaart de domeinregels voor schema, migratie, merge, validatie en mutatiedatum. `js/app.js` bouwt de schermen op en gebruikt `ctx.update` voor gedeelde gegevens. Weergave- en themakeuzes blijven lokaal, onder de bestaande appprefix. Het serviceworkermanifest bevat de nieuwe domeinmodule.
 

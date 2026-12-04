@@ -1,50 +1,20 @@
-# Startprompt voor een nieuwe app
+# Startprompt voor een nieuwe PWA
 
-Gebruik dit als **eerste bericht** in een nieuw Claude-project, nadat je:
-1. met *Use this template* de app-repo hebt gemaakt, en
-2. `docs/CLAUDE-INSTRUCTIES.md` in de projectinstructies hebt geplakt.
-
-Vul de velden tussen [ ] in. Weet je iets nog niet, laat het dan leeg; Claude vraagt ernaar.
-
----
+Gebruik deze startprompt na het aanmaken van een nieuwe app-repository uit Template. Vul het vaste projectkader in volgens [CLAUDE-INSTRUCTIES](CLAUDE-INSTRUCTIES.md); gebruik [setup](SETUP.md) voor de daadwerkelijke voorbereiding. Een nieuwe repo of GitHub Pages wordt niet automatisch door deze prompt aangemaakt/gepubliceerd. WP4-kandidaat, nog niet gemerged.
 
 ```
-We starten een nieuwe app op basis van mijn PWA-template. De projectinstructies gelden.
-
+We starten een nieuwe app op basis van PWA-Template. 
 Repo: [eigenaar/reponaam]
-Idee: [wat moet de app doen, voor wie, en welk probleem lost hij op, in een paar zinnen]
-Must-haves voor de eerste versie: [lijstje]
-Later of misschien: [lijstje]
-Voorbeelden of inspiratie: [optioneel, bijvoorbeeld een bestaande app of Excel-lijst]
+Idee en doelgroep: […]
+Must-haves eerste versie: […]
+Later/misschien: […]
+Voorbeelden: […]
 
-Werk in deze volgorde. Na stap 3 stop je en wacht je op mijn akkoord.
-
-1. Controle:
-   - Controleer de actuele GitHub-repo, main, branches en openstaande PR's.
-   - Controleer of de setup-workflow heeft gedraaid: naam, storagePrefix, datapad, versie in config.js en sw.js, manifest, titels en iconen.
-   - Controleer of GitHub Pages live is. Herstel zelf wat veilig kan; meld wat ik moet doen.
-   - Lees de projectdocumentatie en noteer open punten en relevante besluiten.
-
-2. Vragen. Stel maximaal 5 gerichte vragen over wat nog onduidelijk is. Kies voor de rest verstandige standaarden en benoem die.
-
-3. Voorstel:
-   - het datamodel: collecties, velden en typen;
-   - de schermen en navigatie, mobiel eerst;
-   - wat in versie 1.0 komt en wat later;
-   - externe API's, privacy- en rekenrisico's;
-   - een ingevuld blok "Over deze app" voor de projectinstructies.
-
-4. Bouwen, na mijn akkoord:
-   - vervang de demo in js/app.js en css/app.css;
-   - test volgens de projectinstructies;
-   - werk versie, CHANGELOG.md en WISHLIST.md bij;
-   - maak een feature-branch en PR. Push niet rechtstreeks naar main en merge niet zonder mijn expliciete akkoord.
-
-5. Afronding:
-   - werk NOTES.md en eventueel DECISIONS.md bij;
-   - vermeld testresultaten, resterende handmatige controles en de PR-link;
-   - leg uit hoe ik de app installeer, sync instel en Face ID aanzet;
-   - geef drie logische uitbreidingen voor later.
+1. Controleer actuele repo, main, branches, PR's, CI, lokale besluiten en officiële Core-pin. Controleer unieke identiteit, naam/prefix/datapad, manifest/iconen, app/cacheversie en CSP. Volg AGENTS en docs/SETUP.md; verifieer of setup daadwerkelijk bestaat/uitgevoerd is. Geen echte gegevens of SyncData, geen Pages of instellingen wijzigen.
+2. Stel maximaal vijf gerichte vragen over wat echt onduidelijk is. Kies voor overige punten expliciete verstandige defaults.
+3. Ontwerp datamodel/collecties, validatie/merge/migratie, schermen mobiel eerst, eerste versie/later, externe API-licentie/privacy/rekenrisico's, test- en acceptatiecriteria en vaste app-instructies. Stop voor mijn ontwerpacceptatie.
+4. Na akkoord: ontwikkel binnen geaccepteerde fase op aparte branch. Vervang demo in js/app.js/css/app.css en domeinmodule volgens ontwerp; behoud Core-pin, gedeelde schil/koppelflow, lokale identiteit, veiligheid en offline. Test volgens AGENTS/ontwikkelstandaard; onderhoud versie, CHANGELOG en ROADMAP volgens lokale procedure. Geen directe main-push, merge of publicatie zonder apart expliciet akkoord.
+5. Lever kandidaat met exacte commit/tree, PR, onafhankelijke tests, beperkingen, open praktijkcontroles en voorstel volgende fase. Leg na geautoriseerde publicatie installatie, sync en Face ID/wachtwoordterugval uit; geef drie uitbreidingen voor later. Geen fysieke PASS verzinnen.
 ```
 
-Gebruik de [ontwikkelstandaard](ONTWIKKELSTANDAARD.md) als referentie voor domeinmodule, demo-UI, versiepin en browserregressie.
+[Oorspronkelijke startprompt](https://github.com/Gertjun/PWA-Template/blob/c6d93cad24d894a5bc231c58e0b11c262bac7922/docs/STARTPROMPT.md) als historische bron; ontwerpstop na stap 3, vijf vragen en afzonderlijk akkoord behouden.

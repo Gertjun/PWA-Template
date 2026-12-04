@@ -89,9 +89,9 @@ export const app = {
 
 ## Synchronisatie instellen
 
-1. Maak een private GitHub-repository voor de versleutelde data.
-2. Maak een fine-grained personal access token met toegang tot alleen die repository en alleen de benodigde Contents-rechten.
-3. Vul eigenaar, repository, branch, datapad en token in via de app-instellingen.
+1. Gebruik uitsluitend de door de opdrachtgever aangewezen private data-repository en unieke app-map (Template D3: portfolio gebruikt Gertjun/SyncData; bestaande apps behouden hun pad). Alleen opdrachtgever richt dit in; ontwikkeltools benaderen de data-repo niet.
+2. De opdrachtgever maakt een fine-grained personal access token met toegang tot alleen die repository en alleen de benodigde Contents-rechten.
+3. De opdrachtgever vult eigenaar, repository, branch, datapad en token in via de app-instellingen.
 4. Test synchronisatie en koppel daarna eventueel een tweede apparaat.
 
 Het token wordt lokaal versleuteld opgeslagen en niet gesynchroniseerd. De nieuwe QR- en tekstkoppelcode bevat wel de token én de datasleutel; deel die uitsluitend met je eigen apparaat. De app accepteert de code drie minuten; een gekopieerde sleutel of token blijft geldig. Deel of commit het token nooit. De ontwikkelworkflow benadert de data-repository, kluisbestanden of tokens niet.

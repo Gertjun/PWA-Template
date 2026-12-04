@@ -8,7 +8,6 @@ Open punten; enige lokale takenlijst (Core D21 / geaccepteerde WP3 N18). WISHLIS
 | T-W02 | Gecontroleerde setup voor nieuwe apps; oude docs verwijzen naar ontbrekende setupworkflow. | Handmatige route gedocumenteerd in [SETUP](docs/SETUP.md), niet opnieuw uitgevoerd; automatische inrichting afzonderlijk ontwerp/autorisatie en bewijs. |
 | T-W03 | Main-beveiliging (IR07). | Onbeschermd, geen rulesets bij WP4-peiling; voorstel hieronder, geen instellingenwijziging. |
 | T-W04 | Fysieke praktijkcontrole en overige toepasselijke Improvement-restpunten. | T5/WP9.6/WP9.10 en D1 blijven volgens [centrale restindex](https://github.com/Gertjun/PWA-Core/blob/4a420711543878e7d41659a43d876c12d4c52b9a/docs/governance/EXCEPTIONS.md); geen nieuwe PASS of algemene vrijstelling. |
-
 | T-W05 | Automatische distributie van toekomstige Core-releases. | Historische [NOTES](https://github.com/Gertjun/PWA-Template/blob/c6d93cad24d894a5bc231c58e0b11c262bac7922/NOTES.md) blijft bron; afzonderlijk centrale distributie-evaluatie, geen bestaande workflow of automatische merge aannemen. |
 
 T-W02/03/04/05 verwijzen naar bestaande of tijdens WP4 aangetroffen aandachtspunten, geen dubbele centrale takenlijst. T-W01 krijgt stabiele lokale ID omdat de historische wens geen nummer had; exacte tekst behouden. 

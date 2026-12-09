@@ -1,18 +1,18 @@
 # PWA-Template
 
-De [fase-3-ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) beschrijft de demo, de bronstructuur en de tests op de officiële Core-pin.
+Lees [AGENTS.md](AGENTS.md) voor de ontwikkelroute, [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) voor demo/implementatie en [setup](docs/SETUP.md) voor een nieuwe app. WP4-documentatiekandidaat, niet gemerged of formeel geaccepteerd.
 
 Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub Pages. De template levert de app-schil, een demo-app en de lokale gedeelde kernbestanden.
 
 ## Stand
 
-Bijgewerkt: 3 december 2026 · gepubliceerd 1.6.0/Core 1.4.0; ontwikkelkandidaat 1.6.1/Core 1.6.0 in [PR #6](https://github.com/Gertjun/PWA-Template/pull/6). Technisch gevalideerde broncommit `0c973147a4b2a317d1387aed237563d27e9548a9`: [CI #41](https://github.com/Gertjun/PWA-Template/actions/runs/47200483395) groen (17/17 Node, demo-browser, echte upgrade/offline heropening, pin/precache en vergelijkende prestatiemeting). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Ondersteunde lege legacyvormen behouden, vreemde payload zonder items geweigerd; geen absolute app-identiteitsgarantie. D1 blijft van kracht. Fysieke praktijkcontrole na publicatie; geen merge, formele kandidaatacceptatie of publicatie. 
+Peiling 4 december 2026: Template 1.6.1 op main c6d93cad24d894a5bc231c58e0b11c262bac7922, [PR #6](https://github.com/Gertjun/PWA-Template/pull/6) gemerged; officiële Core-pin v1.6.0. [Main CI](https://github.com/Gertjun/PWA-Template/actions/runs/47216229502) success op die ref; syntaxis, pin/precache, Node en demo-browser uitgevoerd, branchgebonden upgrade-/prestatiestappen overgeslagen (geen PASS daarvoor op main). Historische technische bron- en kandidaatbewijzen inclusief upgrade, offline, 17/17 Node en D1 in [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) en [oorspronkelijke Stand](https://github.com/Gertjun/PWA-Template/blob/c6d93cad24d894a5bc231c58e0b11c262bac7922/README.md#stand). Ondersteunde lege legacyvormen behouden, vreemde payload zonder items geweigerd; geen absolute identiteitsgarantie. Fysieke T5 blijft open; Template heeft geen Pages-publicatie bij deze peiling. WP4 uitsluitend documentatie; geen nieuw runtime- of praktijkbewijs.
 
 ## Architectuur in het kort
 
 De gedeelde kern wordt centraal onderhouden in [PWA-Core](https://github.com/Gertjun/PWA-Core). De browser laadt de kern niet rechtstreeks uit PWA-Core: de JavaScript-modules en basis-CSS staan lokaal in de app-repository en worden vanaf de eigen GitHub Pages-origin geladen.
 
-Deze ontwikkelkandidaat gebruikt de officiële PWA-Core v1.6.0-release. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
+Deze Template-basis gebruikt de officiële PWA-Core v1.6.0-release; controleer altijd de concrete lock. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
 
 **Belangrijk:** pas generieke kernbestanden niet zelfstandig in deze repository aan als app-specifieke oplossing. Een generieke wijziging hoort thuis in PWA-Core en wordt daarna gecontroleerd via aparte PR's naar ontvangende apps verspreid.
 
@@ -42,7 +42,7 @@ js/main.js              Opstarten
 js/core/                Lokale kopie van de gedeelde PWA-Core-modules
 icons/                  App-iconen
 tools/setup.mjs         Nieuwe app instellen
-.github/workflows/      Setupworkflow voor Use this template
+.github/workflows/      Bestaande testworkflow (geen setupworkflow in deze basis)
 docs/                   Projectinstructies en architectuurdocumentatie
 ```
 
@@ -50,13 +50,7 @@ De service worker blijft app-eigendom. De core-allowlist bevat geen volledige `s
 
 ## Een nieuwe app starten
 
-1. Open deze repository en kies **Use this template** → **Create a new repository**.
-2. Kies een duidelijke reponaam, bijvoorbeeld `energieverbruik`.
-3. Wacht tot de workflow **Nieuwe app instellen** klaar is. Deze stelt onder meer de naam, opslagprefix, datapad, app-versie, manifest en titels in en probeert GitHub Pages te activeren.
-4. Controleer de workflow-samenvatting. Als Pages niet automatisch is ingeschakeld: Settings → Pages en configureer de door de repository gebruikte deploymethode.
-5. Vul de projectinstructies uit `docs/CLAUDE-INSTRUCTIES.md` aan en start met `docs/STARTPROMPT.md`.
-6. Controleer vóór ingebruikname de geërfde release-pin met `node tools/pin.mjs verify` en `node tools/precache.mjs --manifest core-manifest.json --service-worker sw.js`.
-7. Test de app online en offline en voer de relevante beveiligings- en herstelcontroles uit voordat echte gegevens worden gebruikt.
+Zie [SETUP.md](docs/SETUP.md) voor de gecontroleerde route. Gebruik Use this template na autorisatie, controleer de feitelijke setup (de vroeger genoemde automatische workflow ontbreekt in deze basis), unieke identiteit, app/cacheversie, manifest/iconen, officiële pin en precache. Voer setup uitsluitend uit op een aparte geautoriseerde nieuwe-appbranch. Geen echte data of sync vóór geaccepteerd domeinontwerp en passende acceptatie. Geen automatische Pages-instelling of publicatie. Gebruik [STARTPROMPT](docs/STARTPROMPT.md) en het [projectkader](docs/CLAUDE-INSTRUCTIES.md).
 
 ## App-specifieke ontwikkeling
 
@@ -95,9 +89,9 @@ export const app = {
 
 ## Synchronisatie instellen
 
-1. Maak een private GitHub-repository voor de versleutelde data.
-2. Maak een fine-grained personal access token met toegang tot alleen die repository en alleen de benodigde Contents-rechten.
-3. Vul eigenaar, repository, branch, datapad en token in via de app-instellingen.
+1. Gebruik uitsluitend de door de opdrachtgever aangewezen private data-repository en unieke app-map (Template D3: portfolio gebruikt Gertjun/SyncData; bestaande apps behouden hun pad). Alleen opdrachtgever richt dit in; ontwikkeltools benaderen de data-repo niet.
+2. De opdrachtgever maakt een fine-grained personal access token met toegang tot alleen die repository en alleen de benodigde Contents-rechten.
+3. De opdrachtgever vult eigenaar, repository, branch, datapad en token in via de app-instellingen.
 4. Test synchronisatie en koppel daarna eventueel een tweede apparaat.
 
 Het token wordt lokaal versleuteld opgeslagen en niet gesynchroniseerd. De nieuwe QR- en tekstkoppelcode bevat wel de token én de datasleutel; deel die uitsluitend met je eigen apparaat. De app accepteert de code drie minuten; een gekopieerde sleutel of token blijft geldig. Deel of commit het token nooit. De ontwikkelworkflow benadert de data-repository, kluisbestanden of tokens niet.
@@ -137,8 +131,10 @@ Service workers en Web Crypto werken alleen via HTTPS of localhost.
 
 ## Documentatie
 
-- `docs/CLAUDE-INSTRUCTIES.md`: projectwerkwijze en technische regels.
+- `AGENTS.md`: toolneutrale ontwikkelingang; CLAUDE.md compatibele ingang.
+- `ROADMAP.md`: enige openpuntenlijst; WISHLIST.md/NOTES.md compatibele/historische ingangen.
+- `docs/CLAUDE-INSTRUCTIES.md`: vast startkader (definitieve projectinstructies volgen in WP6).
 - `docs/STARTPROMPT.md`: startprompt voor een nieuw app-project.
 - `docs/PWA-CORE-ARCHITECTUUR.md`: relatie tussen template en centrale kern.
-- `docs/PWA-CORE-CONTRACTS.md`: technische contracten.
+- `docs/PWA-CORE-CONTRACTS.md`: verwijzing naar technische contracten op de officiële pin.
 - `docs/SHARED-CORE.md`: historische inventarisatie en migratieachtergrond.

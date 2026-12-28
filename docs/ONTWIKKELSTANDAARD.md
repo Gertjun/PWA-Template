@@ -73,3 +73,20 @@ Eerste start, ontgrendelen en filteren bleven in elke combinatie binnen 10%. De 
 Een onafhankelijke hermeting op `2f1d25bc78a852648ac847841dce6205edbba5a5` (14 rondes per versie, 40 voor de offline-cache) laat zien dat herladen structureel trager is: 48 → 63 ms (laptop, 1.000 taken), 47 → 62 ms (telefoonformaat, 100 taken) en 45 → 62 ms (offline-cache, lege app). Opslaan van 1.000 taken en het overzicht openen bleven daar binnen 10%; bij 100 taken scheelde opslaan 0,1 ms. De oorzaak is niet bewezen; een oplossing hoort in de Core. Geert heeft deze afwijking op 28 december 2026 geaccepteerd ([D14](../DECISIONS.md)).
 
 De vaste CI-stappen voor upgrade en prestaties draaien alleen op een oude branch en zijn hier dus lokaal uitgevoerd.
+
+## Prestatievergelijking 1.7.1
+
+28 december 2026, lokaal: `tests/demo-performance.mjs` met 1.7.0/Core 1.12.2 (`f8a71eb5018b5c062096821578195690b2109c4d`) tegenover 1.7.1/Core 1.12.3, vijf paren per combinatie. Het aantal aanvragen (58) is gelijk.
+
+Drie medianen lagen in deze eerste meting boven de grens van 10%: eerste start (telefoonformaat, 1.000 taken, +15%) en overzicht openen (telefoonformaat, 100 taken, +38%; laptop, 1.000 taken, +10%). De eerste start gebeurt vóór er taken zijn; over alle combinaties samen is die 131 ms bij 1.7.0 en 129 ms bij 1.7.1.
+
+Een gerichte hermeting (telefoonformaat, 100 taken) van 14 rondes gaf voor het overzicht nog +10%. Daarna volgden 20 rondes met een identieke kopie van 1.7.0 als controle:
+
+| Mediaan | 1.7.0 | Kopie van 1.7.0 | 1.7.1 |
+|---|---|---|---|
+| Eerste start | 122,2 ms | 121,0 ms | 125,2 ms |
+| Opslaan | 10,6 ms | 10,9 ms | 9,4 ms |
+| Herladen | 100,6 ms | 100,6 ms | 102,1 ms |
+| Overzicht openen | 36,4 ms | 38,2 ms | 35,9 ms |
+
+Er is dus geen reproduceerbare vertraging boven 10% gevonden. Het overzicht op laptop met 1.000 taken is niet apart hermeten. De metingen zijn niet te vergelijken met die van 1.7.0 hierboven, omdat machine en opzet verschillen. De versnelling in Core is bedoeld voor grote kluizen en is hier niet apart gemeten.

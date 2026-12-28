@@ -60,3 +60,11 @@ Bron: Geert, akkoord op 28 december 2026 voor een aparte PR naar Core v1.12.2, m
 - **Besluit:** Geert accepteert dat Template 1.7.0 bij herladen ongeveer 15 ms trager is dan 1.6.1 en één extra lokaal bestand laadt (`shell-legacy.js`).
 - **Meting:** onafhankelijk gemeten 47 → 62 ms (telefoonformaat, 100 taken), 48 → 63 ms (laptop, 1.000 taken) en 45 → 62 ms (offline-cache, lege app). De oorzaak is niet bewezen; een oplossing hoort in de Core. Zie de [prestatievergelijking](docs/ONTWIKKELSTANDAARD.md#prestatievergelijking-170).
 - **Grens:** dit geldt alleen voor deze afwijking. De norm van 10% blijft gelden. Dit is geen akkoord voor merge of uitgave.
+
+### D15 – Template op Core v1.12.3 (28 dec 2026, 1.7.1)
+Bron: Geert koos op 28 december 2026 "Beide starten" voor het vervolg op Core v1.12.3. Dat dekt het voorbereiden van deze overname, niet de merge of de uitgave.
+
+- **Besluit:** nieuwe apps starten met Core v1.12.3. Alleen de Core-pin verandert ten opzichte van D13; localStorage en de uitgeschakelde opt-ins blijven gelijk.
+- **Waarom:** v1.12.2 bevat een fout waardoor gegevens verloren kunnen gaan als een opslag loopt tijdens een wachtwoordwijziging.
+- Release v1.7.0 is onveranderlijk en houdt de fout. Start geen nieuwe app meer vanaf die release.
+- Merge en uitgave van 1.7.1 vragen elk toestemming van Geert.

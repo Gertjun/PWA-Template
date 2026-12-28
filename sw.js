@@ -3,7 +3,7 @@
 // BIJ ELKE RELEASE: VERSION ophogen (gelijk aan js/config.js).
 // NIEUW BESTAND?    Toevoegen aan PRECACHE.
 
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 
 // De cache-naam bevat het pad van de app, zodat meerdere apps onder
 // <gebruiker>.github.io elkaars cache niet opruimen.
@@ -42,6 +42,13 @@ const PRECACHE = [
   './js/core/sync-factory.js',
   './js/core/vault-factory.js',
   './js/core/ui.js',
+  './js/core/indexeddb-app-context.js',
+  './js/core/indexeddb-shell-entry.js',
+  './js/core/indexeddb-shell-host.js',
+  './js/core/indexeddb-update-handoff.js',
+  './js/core/indexeddb-vault-session.js',
+  './js/core/indexeddb-vault-storage.js',
+  './js/core/shell-legacy.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

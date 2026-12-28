@@ -2,7 +2,7 @@
 import { APP } from '../config.js';
 import { createVault } from './vault-factory.js';
 
-const defaultVault = createVault({ storagePrefix: APP.storagePrefix, kdfIterations: APP.kdfIterations, validatePayload: APP.validatePayload });
+const defaultVault = createVault({ storagePrefix: APP.storagePrefix, kdfIterations: APP.kdfIterations, validatePayload: APP.validatePayload, reconcilePayload: APP.reconcilePayload, restoreMode: APP.restoreMode, summarizeRestore: APP.summarizeRestore });
 
 export { createVault };
 export const KEYS = defaultVault.KEYS;
@@ -34,6 +34,9 @@ export const unlockWithKey = (...args) => defaultVault.unlockWithKey(...args);
 export const importEnvelope = (...args) => defaultVault.importEnvelope(...args);
 export const importEnvelopeWithKey = (...args) => defaultVault.importEnvelopeWithKey(...args);
 export const restoreBackup = (...args) => defaultVault.restoreBackup(...args);
+export const prepareRestorePreview = (...args) => defaultVault.prepareRestorePreview(...args);
+export const commitRestorePreview = (...args) => defaultVault.commitRestorePreview(...args);
+export const cancelRestorePreview = (...args) => defaultVault.cancelRestorePreview(...args);
 export const reloadFromStorage = (...args) => defaultVault.reloadFromStorage(...args);
 export const lock = (...args) => defaultVault.lock(...args);
 export const reset = (...args) => defaultVault.reset(...args);
@@ -55,3 +58,10 @@ export const getSyncDevices = (...args) => defaultVault.getSyncDevices(...args);
 export const deactivateSyncDevice = (...args) => defaultVault.deactivateSyncDevice(...args);
 export const getDeviceSettings = (...args) => defaultVault.getDeviceSettings(...args);
 export const setDeviceSettings = (...args) => defaultVault.setDeviceSettings(...args);
+
+export const updateDeviceSettings = (...args) => defaultVault.updateDeviceSettings(...args);
+
+export const StaleDataUpdateError = defaultVault.StaleDataUpdateError;
+export const beginDataUpdate = (...args) => defaultVault.beginDataUpdate(...args);
+export const commitDataUpdate = (...args) => defaultVault.commitDataUpdate(...args);
+export const cancelDataUpdate = (...args) => defaultVault.cancelDataUpdate(...args);

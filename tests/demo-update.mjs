@@ -9,6 +9,14 @@ assert.ok(process.argv[2], 'Vaste baseline-checkout vereist');
 const candidate = process.cwd(), baseline = resolve(process.argv[2]);
 const mime = { '.js':'text/javascript', '.html':'text/html', '.css':'text/css',
   '.json':'application/json', '.webmanifest':'application/manifest+json', '.png':'image/png' };
+// Versies komen uit de vergeleken bronnen, zodat de proef bij elke release bruikbaar blijft.
+async function versions(dir) {
+  const app=(await readFile(resolve(dir,'sw.js'),'utf8')).match(/const VERSION = '([^']+)'/)[1];
+  const core=JSON.parse(await readFile(resolve(dir,'pwa-core.lock.json'),'utf8')).version;
+  return { app, core };
+}
+const from = await versions(baseline), to = await versions(candidate);
+assert.notEqual(from.app, to.app, 'Baseline en kandidaat hebben dezelfde appversie');
 let root = baseline;
 const server = createServer(async (req,res) => {
   const pathname = new URL(req.url,'http://localhost').pathname;
@@ -37,7 +45,7 @@ try {
   const page=await context.newPage(), errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(15000);
-  const oldCache='shell:/template/:1.6.0', newCache='shell:/template/:1.6.1', sibling='shell:/sibling/:9.9.9';
+  const oldCache='shell:/template/:'+from.app, newCache='shell:/template/:'+to.app, sibling='shell:/sibling/:9.9.9';
   const password='Synthetic upgrade password 42';
   const version=()=>page.locator('[data-app-version]').first().textContent();
   const awaitVersion=expected=>page.waitForFunction(v=>document.querySelector('[data-app-version]')?.textContent==='v'+v,expected);
@@ -49,7 +57,7 @@ try {
     return Boolean(reg?.active?.state==='activated' && navigator.serviceWorker.controller && !reg.installing && !reg.waiting);
   },null,{timeout:30000});
   await page.goto(scope);
-  await awaitVersion('1.6.0');
+  await awaitVersion(from.app);
   await page.locator('#form-setup-new').waitFor();
   assert.equal(await page.locator('#update-banner').isVisible(),false);
   const setup=page.locator('#form-setup-new');
@@ -87,9 +95,9 @@ try {
   });
   await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting),null,{timeout:30000});
   await page.locator('#update-btn').waitFor({state:'visible'});
-  assert.equal(await version(),'v1.6.0');
+  assert.equal(await version(),'v'+from.app);
   await page.locator('#update-btn').click();
-  await awaitVersion('1.6.1');
+  await awaitVersion(to.app);
   await page.locator('#form-unlock').waitFor();
   await page.waitForFunction(async({oldCache,newCache,sibling})=>{
     const keys=await caches.keys();
@@ -102,7 +110,7 @@ try {
     navigator.serviceWorker.addEventListener('message',onMessage);
     navigator.serviceWorker.controller.postMessage({type:'GET_VERSION'});
   }));
-  assert.equal(workerVersion,'1.6.1');
+  assert.equal(workerVersion,to.app);
   const unlock=async()=>{
     await page.locator('#form-unlock [name=password]').fill(password);
     await page.locator('#form-unlock [type=submit]').click();
@@ -114,7 +122,7 @@ try {
 
   await context.setOffline(true);
   await page.reload({waitUntil:'load'});
-  await awaitVersion('1.6.1');await unlock();
+  await awaitVersion(to.app);await unlock();
   assert.deepEqual(await snapshot(),before);
   await page.getByRole('textbox',{name:'Nieuw item'}).fill('Synthetisch item offline');
   await page.getByRole('button',{name:'Toevoegen',exact:true}).click();
@@ -126,7 +134,7 @@ try {
   await page.reload({waitUntil:'load'});await unlock();
   assert.deepEqual(await snapshot(),after);
   assert.deepEqual(errors,[]);
-  console.log('PASS WP9.4 Template: 1.6.0/Core1.4.0 → 1.6.1/Core1.6.0, updatebanner, echte worker/cache, bestaande kluis, sibling-cache en offline mutatie/herstart');
+  console.log('PASS WP9.4 Template: '+from.app+'/Core'+from.core+' → '+to.app+'/Core'+to.core+', updatebanner, echte worker/cache, bestaande kluis, sibling-cache en offline mutatie/herstart');
 } finally {
   await context?.close();
   await browser?.close();

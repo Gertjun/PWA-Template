@@ -89,7 +89,7 @@ try {
     assert.equal(await page.locator('#screen-app').isVisible(), false);
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: Template-demo op officiële Core v1.6.0');
+  console.log(`PASS: Template-demo op officiële Core ${JSON.parse(await readFile('pwa-core.lock.json', 'utf8')).tag}`);
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

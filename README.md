@@ -1,15 +1,15 @@
 # PWA-Template
 
-Lees [AGENTS.md](AGENTS.md) voor de ontwikkelroute, [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) voor demo/implementatie en [setup](docs/SETUP.md) voor een nieuwe app. WP4-documentatiekandidaat, niet gemerged of formeel geaccepteerd.
+Lees [AGENTS.md](AGENTS.md) voor de ontwikkelroute, [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) voor demo/implementatie en [setup](docs/SETUP.md) voor een nieuwe app.
 
 Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub Pages. De template levert de app-schil, een demo-app en de lokale gedeelde kernbestanden.
 
 ## Stand
 
-Peiling 28 december 2026: kandidaat Template 1.7.0 met officiële Core v1.12.2 ([D13](DECISIONS.md)), nog niet gemerged of uitgegeven. `main` staat op 1.6.1 met Core v1.6.0. Er is nog geen Template-release en geen Pages-publicatie.
+Peiling 28 december 2026: deze bron is Template 1.7.0 met officiële Core v1.12.2 ([D13](DECISIONS.md)). Uitgegeven versies staan bij [Releases](https://github.com/Gertjun/PWA-Template/releases). De Template heeft geen Pages-publicatie.
 
 - Lokaal geslaagd met synthetische gegevens: pin (28 bestanden), precache, 18/18 Node-tests, demo in Chromium, update en offline herstart vanaf 1.6.1 en 1.6.0, en een proefsetup van een nieuwe app.
-- Prestaties vergeleken met 1.6.1: één extra lokaal bestand per keer laden (`shell-legacy.js`). Details in de [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md#prestatievergelijking-170).
+- Prestaties vergeleken met 1.6.1: één extra lokaal bestand per keer laden (`shell-legacy.js`) en herladen duurt ongeveer 15 ms langer. Details in de [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md#prestatievergelijking-170).
 - Niet uitgevoerd: proeven op iPhone, iPad, Safari en Windows, met echte passkeys of met echt GitHub (T-W04).
 - De vorige stand staat in de [README op c7d89a2](https://github.com/Gertjun/PWA-Template/blob/c7d89a22de97f8f85bd5833053db8437ad9bf482/README.md#stand).
 

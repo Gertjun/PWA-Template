@@ -68,4 +68,7 @@ CI #39 op 05067aa9737244ff5abf3a49e2b5bce2ecdf3f7a: 17/17 Node, browserdemo, 40/
 | Herladen, laptop met 1.000 taken | 75,9 ms | 84,2 ms | Boven 10%. In de andere drie combinaties −3% tot +9%. |
 | Overzicht openen, laptop met 1.000 taken | 36,9 ms | 43,0 ms | Boven 10%, met overlappende spreiding (29–48 en 28–47 ms). Op de telefoon sneller. |
 
-Eerste start, ontgrendelen en filteren bleven in elke combinatie binnen 10%. De oorzaak van de tijdverschillen is niet apart onderzocht. De beoordeling hiervan is aan de opdrachtgever. De vaste CI-stappen voor upgrade en prestaties draaien alleen op een oude branch en zijn hier dus lokaal uitgevoerd.
+Eerste start, ontgrendelen en filteren bleven in elke combinatie binnen 10%. De oorzaak van de tijdverschillen is niet apart onderzocht.
+
+Een onafhankelijke hermeting op `2f1d25bc78a852648ac847841dce6205edbba5a5` (14 rondes per versie, 40 voor de offline-cache) laat zien dat herladen structureel trager is: 48 → 63 ms (laptop, 1.000 taken), 47 → 62 ms (telefoonformaat, 100 taken) en 45 → 62 ms (offline-cache, lege app). Opslaan van 1.000 taken en het overzicht openen bleven daar binnen 10%; bij 100 taken scheelde opslaan 0,1 ms. De oorzaak is niet bewezen; een oplossing hoort in de Core. Het besluit over deze afwijking is aan de opdrachtgever.
+ De vaste CI-stappen voor upgrade en prestaties draaien alleen op een oude branch en zijn hier dus lokaal uitgevoerd.

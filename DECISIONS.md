@@ -55,3 +55,8 @@ Bron: Geert, akkoord op 28 december 2026 voor een aparte PR naar Core v1.12.2, m
 - De opt-ins uit Core D28–D30 en D32 blijven uit, omdat ze een app-eigen datamodel nodig hebben.
 - Een nieuwe app legt in zijn eigen `DECISIONS.md` vast van welke Template-release hij is gestart. Bestaande apps zijn hier niet van afhankelijk.
 - Merge en uitgave vragen elk toestemming van Geert.
+
+### D14 – Trager herladen in 1.7.0 geaccepteerd (28 dec 2026)
+- **Besluit:** Geert accepteert dat Template 1.7.0 bij herladen ongeveer 15 ms trager is dan 1.6.1 en één extra lokaal bestand laadt (`shell-legacy.js`).
+- **Meting:** onafhankelijk gemeten 47 → 62 ms (telefoonformaat, 100 taken), 48 → 63 ms (laptop, 1.000 taken) en 45 → 62 ms (offline-cache, lege app). De oorzaak is niet bewezen; een oplossing hoort in de Core. Zie de [prestatievergelijking](docs/ONTWIKKELSTANDAARD.md#prestatievergelijking-170).
+- **Grens:** dit geldt alleen voor deze afwijking. De norm van 10% blijft gelden. Dit is geen akkoord voor merge of uitgave.

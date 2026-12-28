@@ -60,3 +60,15 @@ test('App-, cache- en Core-versie in config, service worker en lock zijn gelijk'
   assert.equal(config.match(/\bversion: '([^']+)'/)[1],version);
   assert.equal(config.match(/\bcoreVersion: '([^']+)'/)[1],JSON.parse(await read('pwa-core.lock.json')).version);
 });
+
+test('Installatie haalt elk PRECACHE-bestand vers op, buiten de HTTP-cache om',async()=>{
+  const handlers={}, added=[];
+  class Request{constructor(url,options={}){this.url=url;this.cache=options.cache}}
+  const self={registration:{scope:'https://synthetic.github.io/template/'},location:{origin:'https://synthetic.github.io'},addEventListener:(name,fn)=>{handlers[name]=fn}};
+  runInNewContext(source,{URL,Request,self,caches:{async open(){return {async addAll(list){added.push(...list)}}}}});
+  let installation;
+  handlers.install({waitUntil(value){installation=value}});
+  await installation;
+  assert.ok(added.some(request=>request.url==='./js/core/vault-factory.js'));
+  assert.deepEqual(added.filter(request=>request.cache!=='reload'),[]);
+});

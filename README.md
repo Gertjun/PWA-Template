@@ -6,18 +6,20 @@ Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub
 
 ## Stand
 
-Peiling 28 december 2026: deze bron is Template 1.7.0 met officiële Core v1.12.2 ([D13](DECISIONS.md)). Uitgegeven versies staan bij [Releases](https://github.com/Gertjun/PWA-Template/releases). De Template heeft geen Pages-publicatie.
+Peiling 28 december 2026: deze bron is Template 1.7.1 met officiële Core v1.12.3 ([D15](DECISIONS.md)). Uitgegeven versies staan bij [Releases](https://github.com/Gertjun/PWA-Template/releases). De Template heeft geen Pages-publicatie.
 
-- Lokaal geslaagd met synthetische gegevens: pin (28 bestanden), precache, 18/18 Node-tests, demo in Chromium, update en offline herstart vanaf 1.6.1 en 1.6.0, en een proefsetup van een nieuwe app.
-- Prestaties vergeleken met 1.6.1: één extra lokaal bestand per keer laden (`shell-legacy.js`) en herladen duurt ongeveer 15 ms langer. Details in de [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md#prestatievergelijking-170).
+- **Waarom 1.7.1:** Template 1.7.0 bevat een fout uit de Core waardoor nieuwe gegevens verloren kunnen gaan als een opslag loopt tijdens een wachtwoordwijziging. Core v1.12.3 herstelt dat. Start geen nieuwe app meer vanaf 1.7.0.
+- Lokaal geslaagd met synthetische gegevens: pin (28 bestanden), precache, 19/19 Node-tests, demo in Chromium, update en offline herstart vanaf 1.7.0 en 1.6.1, en een proefsetup van een nieuwe app.
+- De kluistests van Core v1.12.3 slagen op de bestanden van deze Template (89/89); op 1.7.0 falen er 16, waaronder die voor de wachtwoordfout.
+- Prestaties vergeleken met 1.7.0: geen extra bestanden en geen aantoonbare vertraging. Details in de [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md#prestatievergelijking-171).
 - Niet uitgevoerd: proeven op iPhone, iPad, Safari en Windows, met echte passkeys of met echt GitHub (T-W04).
-- De vorige stand staat in de [README op c7d89a2](https://github.com/Gertjun/PWA-Template/blob/c7d89a22de97f8f85bd5833053db8437ad9bf482/README.md#stand).
+- De vorige stand staat in de [README op f8a71eb](https://github.com/Gertjun/PWA-Template/blob/f8a71eb5018b5c062096821578195690b2109c4d/README.md#stand).
 
 ## Architectuur in het kort
 
 De gedeelde kern wordt centraal onderhouden in [PWA-Core](https://github.com/Gertjun/PWA-Core). De browser laadt de kern niet rechtstreeks uit PWA-Core: de JavaScript-modules en basis-CSS staan lokaal in de app-repository en worden vanaf de eigen GitHub Pages-origin geladen.
 
-Deze Template-basis gebruikt de officiële PWA-Core v1.12.2-release; controleer altijd de concrete lock. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
+Deze Template-basis gebruikt de officiële PWA-Core v1.12.3-release; controleer altijd de concrete lock. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
 
 **Belangrijk:** pas generieke kernbestanden niet zelfstandig in deze repository aan als app-specifieke oplossing. Een generieke wijziging hoort thuis in PWA-Core en wordt daarna gecontroleerd via aparte PR's naar ontvangende apps verspreid.
 

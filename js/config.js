@@ -8,10 +8,10 @@ export const APP = {
 
   // Semver. Bij ELKE release ook VERSION in sw.js gelijk ophogen,
   // anders krijgen geïnstalleerde apps de update niet.
-  version: '1.7.0',
+  version: '1.7.1',
   syncDetails: true,
   validatePayload,
-  coreVersion: '1.12.2',
+  coreVersion: '1.12.3',
 
   // Opslag van de versleutelde kluis. 'localStorage' is de standaard. Kies
   // 'indexedDB' alleen na een apart besluit (Core D35): een bestaande app gaat

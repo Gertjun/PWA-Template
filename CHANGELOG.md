@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.1 — 28 december 2026
+- Officiële PWA-Core v1.12.3 in plaats van v1.12.2. Gewijzigd: `crypto.js`, `deletions.js` en `vault-factory.js`. Opslagprefix, datapad, schema en kluisformaat blijven gelijk; er is geen migratie.
+- **Gegevensverlies hersteld:** een wachtwoordwijziging tijdens een lopende opslag, of na een mislukte opslag, kon nieuwe gegevens met oude overschrijven.
+- Vergrendelen of een back-up herstellen tijdens een wachtwoordwijziging breekt die wijziging nu af met een melding.
+- Hersteld: bij een geweigerde wijziging konden verwijderde records in een geneste lijst toch al uit het geheugen zijn opgeschoond.
+- Nieuwe test: de service worker haalt bij installatie elk bestand vers op, buiten de browsercache om. Dat gedrag bestond al.
+- Bekend in Core v1.12.3 en eerder: een mislukte wachtwoordwijziging kan later alsnog ingaan, en opslaan tijdens het wissen kan de kluis terugzetten ([Core-ROADMAP #39 en #40](https://github.com/Gertjun/PWA-Core/blob/db352379669b480d168285e5e0c8712fa5aa0877/ROADMAP.md)).
+
 ## 1.7.0 — 28 december 2026
 - Officiële PWA-Core v1.12.2 in plaats van v1.6.0, met 28 kernbestanden in de offline-cache.
 - De kluis blijft in localStorage; dat staat nu uitdrukkelijk in `js/config.js` (`vaultStorageBackend`). Opslagprefix, datapad en schema zijn niet gewijzigd, dus een bestaande kluis opent zonder migratie.

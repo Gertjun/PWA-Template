@@ -47,3 +47,11 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 ### D12 – Template met officiële Core-pin (25 nov 2026)
 - Nieuwe apps erven de ongewijzigde Core v1.4.0-release, het manifest, lockbestand en CI-controles. De setup wijzigt alleen app-eigen bestanden en gebruikt voor nieuwe apps `workspaces/<app-id>/pwa-core-v1/vault.json`. Bestaande apps houden hun eigen pad.
 - PAIR-3 overdraagt volledige toegang zonder PIN of wachtwoord. Alleen gebruiken op eigen apparaten; oudere codes en handmatige koppeling behouden. Geen automatische merge.
+
+### D13 – Template op Core v1.12.2 met localStorage (28 dec 2026, 1.7.0)
+Bron: Geert, akkoord op 28 december 2026 voor een aparte PR naar Core v1.12.2, met daarna een eerste Template-release.
+
+- Nieuwe apps starten met Core v1.12.2. `vaultStorageBackend` staat op `'localStorage'`. IndexedDB kiest een app zelf, met een apart besluit: Core D35 laat eerst Films en daarna Project-Tracker overgaan.
+- De opt-ins uit Core D28–D30 en D32 blijven uit, omdat ze een app-eigen datamodel nodig hebben.
+- Een nieuwe app legt in zijn eigen `DECISIONS.md` vast van welke Template-release hij is gestart. Bestaande apps zijn hier niet van afhankelijk.
+- Merge en uitgave vragen elk toestemming van Geert.

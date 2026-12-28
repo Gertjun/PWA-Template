@@ -6,13 +6,18 @@ Officiële startbasis voor nieuwe, installeerbare Progressive Web Apps op GitHub
 
 ## Stand
 
-Peiling 4 december 2026: Template 1.6.1 op main c6d93cad24d894a5bc231c58e0b11c262bac7922, [PR #6](https://github.com/Gertjun/PWA-Template/pull/6) gemerged; officiële Core-pin v1.6.0. [Main CI](https://github.com/Gertjun/PWA-Template/actions/runs/47216229502) success op die ref; syntaxis, pin/precache, Node en demo-browser uitgevoerd, branchgebonden upgrade-/prestatiestappen overgeslagen (geen PASS daarvoor op main). Historische technische bron- en kandidaatbewijzen inclusief upgrade, offline, 17/17 Node en D1 in [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md) en [oorspronkelijke Stand](https://github.com/Gertjun/PWA-Template/blob/c6d93cad24d894a5bc231c58e0b11c262bac7922/README.md#stand). Ondersteunde lege legacyvormen behouden, vreemde payload zonder items geweigerd; geen absolute identiteitsgarantie. Fysieke T5 blijft open; Template heeft geen Pages-publicatie bij deze peiling. WP4 uitsluitend documentatie; geen nieuw runtime- of praktijkbewijs.
+Peiling 28 december 2026: kandidaat Template 1.7.0 met officiële Core v1.12.2 ([D13](DECISIONS.md)), nog niet gemerged of uitgegeven. `main` staat op 1.6.1 met Core v1.6.0. Er is nog geen Template-release en geen Pages-publicatie.
+
+- Lokaal geslaagd met synthetische gegevens: pin (28 bestanden), precache, 18/18 Node-tests, demo in Chromium, update en offline herstart vanaf 1.6.1 en 1.6.0, en een proefsetup van een nieuwe app.
+- Prestaties vergeleken met 1.6.1: één extra lokaal bestand per keer laden (`shell-legacy.js`). Details in de [ontwikkelstandaard](docs/ONTWIKKELSTANDAARD.md#prestatievergelijking-170).
+- Niet uitgevoerd: proeven op iPhone, iPad, Safari en Windows, met echte passkeys of met echt GitHub (T-W04).
+- De vorige stand staat in de [README op c7d89a2](https://github.com/Gertjun/PWA-Template/blob/c7d89a22de97f8f85bd5833053db8437ad9bf482/README.md#stand).
 
 ## Architectuur in het kort
 
 De gedeelde kern wordt centraal onderhouden in [PWA-Core](https://github.com/Gertjun/PWA-Core). De browser laadt de kern niet rechtstreeks uit PWA-Core: de JavaScript-modules en basis-CSS staan lokaal in de app-repository en worden vanaf de eigen GitHub Pages-origin geladen.
 
-Deze Template-basis gebruikt de officiële PWA-Core v1.6.0-release; controleer altijd de concrete lock. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
+Deze Template-basis gebruikt de officiële PWA-Core v1.12.2-release; controleer altijd de concrete lock. `core-manifest.json` en `pwa-core.lock.json` leggen de versie en checksums vast. CI controleert de pin en volledige service-worker-precache. Nieuwe apps erven deze bestanden.
 
 **Belangrijk:** pas generieke kernbestanden niet zelfstandig in deze repository aan als app-specifieke oplossing. Een generieke wijziging hoort thuis in PWA-Core en wordt daarna gecontroleerd via aparte PR's naar ontvangende apps verspreid.
 
@@ -82,6 +87,7 @@ export const app = {
 | `version` | Appversie; staat los van de PWA-Core-versie |
 | `storagePrefix` | Unieke, blijvende lokale opslagnamespace; na ingebruikname niet wijzigen |
 | `defaultDataPath` | Pad van de versleutelde kluis in de private data-repository |
+| `vaultStorageBackend` | Opslag van de kluis: `'localStorage'` (standaard). `'indexedDB'` alleen na een apart besluit |
 | `autoLockMinutes` | Automatisch vergrendelen |
 | `syncDelaySeconds` | Wachttijd na laatste wijziging voordat sync start |
 | `minPasswordLength` | Minimale lengte voor nieuwe wachtwoorden |

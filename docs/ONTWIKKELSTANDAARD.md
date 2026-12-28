@@ -56,3 +56,16 @@ CI #38 op 09b3b9854b706db0cc8cbe50bdcf3a42c47ffdb7 volledig groen: 15/15 Node, v
 ## WP9.4 – echte upgradeproef
 
 CI #39 op 05067aa9737244ff5abf3a49e2b5bce2ecdf3f7a: 17/17 Node, browserdemo, 40/40 vergelijkende samples, pin/precache groen; D1 prestatiebeoordeling door opdrachtgever geaccepteerd. Aanvullende `tests/demo-update.mjs` in dezelfde CI-job na bestaande vaste baseline-checkout 4ff0a30b7b7e5d8cb52440a5a7d38113a850dfb6, geen nieuwe dependency/runner. Echte Chromium-serviceworker op afzonderlijk /template/-pad, oude 1.6.0/Core1.4.0 start en kluis met synthetisch item, echte update op dezelfde origin/scope met gebruikerklik Bijwerken, versie van app én actieve worker, oude cache verwijderd, sibling-cache byte-inhoud behouden. Bestaande versleutelde kluis heropent met hetzelfde item/ID/tijdstempels/status; kandidaat offline herstart, nieuwe mutatie, tweede offline herstart, gelijke data. Geen productwijziging, SW/versie/schema/manifest/lock ongewijzigd. Geen native iOS/PRF of echte twee-client-sync bewezen door deze proef; CI nog vereist. Geen merge of publicatie.
+
+## Prestatievergelijking 1.7.0
+
+28 december 2026, lokaal: `tests/demo-performance.mjs` met 1.6.1/Core 1.6.0 (`c7d89a22de97f8f85bd5833053db8437ad9bf482`) tegenover 1.7.0/Core 1.12.2. Chromium 159, 100 en 1.000 synthetische taken, telefoon- en laptopformaat, vijf paren per combinatie. Service workers geblokkeerd, dus elk bestand kwam van het netwerk.
+
+| Signaal | 1.6.1 | 1.7.0 | Verklaring |
+|---|---|---|---|
+| Aanvragen over twee keer laden | 56 | 58 | `shell.js` laadt nu apart `shell-legacy.js`: één extra lokaal bestand per keer laden. Dit volgt uit de Core en staat in de offline-cache. |
+| Opslaan, 100 taken | 8,0–8,1 ms | 9,0–9,6 ms | Boven 10%, verschil 1 à 1,5 ms. Bij 1.000 taken niet trager. |
+| Herladen, laptop met 1.000 taken | 75,9 ms | 84,2 ms | Boven 10%. In de andere drie combinaties −3% tot +9%. |
+| Overzicht openen, laptop met 1.000 taken | 36,9 ms | 43,0 ms | Boven 10%, met overlappende spreiding (29–48 en 28–47 ms). Op de telefoon sneller. |
+
+Eerste start, ontgrendelen en filteren bleven in elke combinatie binnen 10%. De oorzaak van de tijdverschillen is niet apart onderzocht. De beoordeling hiervan is aan de opdrachtgever. De vaste CI-stappen voor upgrade en prestaties draaien alleen op een oude branch en zijn hier dus lokaal uitgevoerd.

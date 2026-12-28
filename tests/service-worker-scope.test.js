@@ -4,11 +4,12 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 
 const source=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+const version=source.match(/const VERSION = '([^']+)'/)[1];
 
 function fixture(){
   const handlers={}, calls=[], scope='https://synthetic.github.io/template/';
-  const own='shell:/template/:1.6.1', older='shell:/template/:1.6.0';
-  const sibling='shell:/other/:1.6.0';
+  const own='shell:/template/:'+version, older='shell:/template/:0.0.1';
+  const sibling='shell:/other/:0.0.1';
   const response={ok:true,clone(){return this}};
   const cached={synthetic:'cached shell'};
   const caches={
@@ -51,4 +52,11 @@ test('WP9.2: Template behoudt eigen offline shell en cache; activatie verwijdert
   f.handlers.activate({waitUntil(value){activation=value}});
   await activation;
   assert.deepEqual(f.calls,[['delete',f.older],['claim']]);
+});
+
+test('App-, cache- en Core-versie in config, service worker en lock zijn gelijk',async()=>{
+  const read=file=>readFile(new URL('../'+file,import.meta.url),'utf8');
+  const config=await read('js/config.js');
+  assert.equal(config.match(/\bversion: '([^']+)'/)[1],version);
+  assert.equal(config.match(/\bcoreVersion: '([^']+)'/)[1],JSON.parse(await read('pwa-core.lock.json')).version);
 });

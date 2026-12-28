@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 — 28 december 2026
+- Officiële PWA-Core v1.12.2 in plaats van v1.6.0, met 28 kernbestanden in de offline-cache.
+- De kluis blijft in localStorage; dat staat nu uitdrukkelijk in `js/config.js` (`vaultStorageBackend`). Opslagprefix, datapad en schema zijn niet gewijzigd, dus een bestaande kluis opent zonder migratie.
+- Uit de nieuwe Core: `ctx.getAppDeviceSettings`, `ctx.updateAppDeviceSettings` en `ctx.getExternalRequestSignal`. Een back-up terugzetten met samenvoegen of voorbeeld en revisiegebonden wijzigingen zijn beschikbaar, maar staan uit.
+- De tests lezen de versies uit de bron. Een nieuwe test controleert dat app-, cache- en Core-versie overal gelijk zijn.
+
 ## 1.6.1 — ontwikkelkandidaat (niet gepubliceerd)
 - Officiële Core 1.6.0, domeinmodule voor de demo, thema's, grafiekvergroting en synchronisatiedetails.
 - Demo-validator weigert vreemde domeingegevens zonder items; ondersteunde lege legacyvormen en onbekende velden bij geldige items behouden. Versleutelde regressies voor herstel en synchronisatie toegevoegd (CI #38 groen). Service worker weigert ook aanvragen buiten eigen app-pad vóór cachelookup.

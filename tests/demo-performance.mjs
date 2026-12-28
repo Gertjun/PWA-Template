@@ -20,6 +20,8 @@ async function serve(root){
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   return 'http://127.0.0.1:'+server.address().port;
 }
+// Template 1.6.0 en ouder tonen het overzicht als lopende tekst, zonder grafiekkaart.
+const legacySummary=!(await readFile(resolve(baseline,'js/app.js'),'utf8')).includes('drawSummary');
 const password='Synthetic-demo-performance-password-42';
 const now=Date.parse('2026-12-03T12:00:00Z');
 const fixture=n=>Array.from({length:n},(_,i)=>({id:'perf-'+i,title:'Synthetische taak '+String(i).padStart(4,'0'),done:i%3===0,createdAt:now+i,updatedAt:now+i}));
@@ -102,7 +104,7 @@ try{
           assert.deepEqual(before,items);
           t=performance.now();
           await page.locator('[data-screen=summary]').click();
-          const expected=variant==='baseline'?`${n} items, waarvan ${open} nog open.`:`Open: ${open} · Klaar: ${done}`;
+          const expected=variant==='baseline'&&legacySummary?`${n} items, waarvan ${open} nog open.`:`Open: ${open} · Klaar: ${done}`;
           await page.getByText(expected,{exact:true}).waitFor();
           const summaryMs=performance.now()-t;
           if(variant==='candidate'){

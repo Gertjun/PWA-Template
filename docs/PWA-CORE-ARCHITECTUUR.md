@@ -2,8 +2,8 @@
 
 WP4-kandidaat. Centrale architectuur wordt eenmaal in PWA-Core onderhouden. Voor deze Template geldt de officiële release die in [pwa-core.lock.json](../pwa-core.lock.json) staat. Bij wijziging pin opnieuw verifiëren; actuele centrale normen impliceren geen upgrade.
 
-- [Core-architectuur op de huidige Template-pin v1.6.0](https://github.com/Gertjun/PWA-Core/blob/3cddf39ff1e145e9b6134449ab55f199d6a1c259/docs/ARCHITECTURE.md).
-- [Core-release- en pincontract op die release](https://github.com/Gertjun/PWA-Core/blob/3cddf39ff1e145e9b6134449ab55f199d6a1c259/docs/RELEASING.md).
+- [Core-architectuur op de huidige Template-pin v1.12.2](https://github.com/Gertjun/PWA-Core/blob/a042ccbef1d56e5b052be510b8bfed921a999d33/docs/ARCHITECTURE.md).
+- [Core-release- en pincontract op die release](https://github.com/Gertjun/PWA-Core/blob/a042ccbef1d56e5b052be510b8bfed921a999d33/docs/RELEASING.md).
 - [Centrale normenindex](https://github.com/Gertjun/PWA-Core/blob/4a420711543878e7d41659a43d876c12d4c52b9a/docs/governance/INDEX.md) (exact geaccepteerde WP3-basis, uitsluitend voor geautoriseerde voorbereiding/review).
 - Lokale startbare implementatie: [README](../README.md), [setup](SETUP.md), [ontwikkelstandaard](ONTWIKKELSTANDAARD.md), [contractverwijzing](PWA-CORE-CONTRACTS.md).
 

@@ -8,10 +8,15 @@ export const APP = {
 
   // Semver. Bij ELKE release ook VERSION in sw.js gelijk ophogen,
   // anders krijgen geïnstalleerde apps de update niet.
-  version: '1.6.1',
+  version: '1.7.0',
   syncDetails: true,
   validatePayload,
-  coreVersion: '1.6.0',
+  coreVersion: '1.12.2',
+
+  // Opslag van de versleutelde kluis. 'localStorage' is de standaard. Kies
+  // 'indexedDB' alleen na een apart besluit (Core D35): een bestaande app gaat
+  // niet vanzelf over en er is geen terugval tussen beide.
+  vaultStorageBackend: 'localStorage',
 
   // UNIEK PER APP. Alle GitHub Pages-sites onder <gebruiker>.github.io
   // delen dezelfde origin en dus dezelfde localStorage. Zonder unieke
